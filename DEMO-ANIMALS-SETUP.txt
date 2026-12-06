@@ -1,0 +1,49 @@
+JANWAR MART - DEMO DATA
+=======================
+
+This setup adds 34 clearly labelled demo animal listings, a pending demo
+doctor, and two in-app admin notifications. It does not delete or modify real
+sellers' listings.
+
+Categories:
+- 8 cows
+- 8 buffaloes
+- 7 goats
+- 7 sheep
+- 4 horses
+
+Every listing includes a breed and is marked "Demo" in its title and
+description. The seed uses photos already present in public/img.
+The doctor is marked as demo-only and stays pending; do not approve or present
+this sample profile as a real veterinarian.
+
+HOW TO ADD THE DEMO LISTINGS
+----------------------------
+
+1. Make a backup of your database first.
+2. Open a terminal in the Laravel project folder.
+3. Make sure your database is configured in .env and migrations have already
+   been run.
+4. Run this command once (or if the public/storage link is missing):
+
+       php artisan storage:link
+
+5. Run in the local preview environment:
+
+       php artisan db:seed --class=DemoDataSeeder
+
+The seeder creates categories and an admin if configured, then adds the demo
+animals, doctor, and notification examples.
+
+IMPORTANT
+---------
+- Do NOT run `php artisan migrate:fresh`; it deletes existing database data.
+- The demo seeder is safe to run again: it updates the same 34 demo listings
+  and does not add duplicate demo users, doctors, or notifications.
+- A dedicated demo seller is created with a reserved .test email address and
+  a generated password. No real seller account is used.
+- The listings are active but not seller-verified, and appear in the public
+  catalogue with clear demo labels.
+- Admin notifications are stored in the app database only; no SMS, WhatsApp,
+  or email is sent.
+- These are sample records only, not real animals, offers, or medical credentials.
